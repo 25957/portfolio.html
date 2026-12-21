@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,7 +19,7 @@ a{text-decoration:none}
 .top-search{flex:1;max-width:420px;position:relative}
 .top-search input{width:100%;padding:11px 42px 11px 16px;border-radius:30px;border:1px solid #333;background:#162626;color:#fff;outline:none;font-size:14px}
 .top-search input:focus{border-color:#FF6B35}
-.top-search .icon{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.top-search .icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#888;font-size:13px}
 .top-results{position:absolute;top:48px;left:0;right:0;background:#fff;color:#111;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none;max-height:320px;overflow-y:auto;z-index:40}
 .top-results .s-item{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer;border-bottom:1px solid #eee}
 .nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
@@ -37,8 +38,11 @@ a{text-decoration:none}
 .section{padding:28px 0}.section h2{text-align:center;font-size:27px;margin-bottom:6px}.section p.sub{text-align:center;color:#aaa;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .card{background:#162626;border-radius:16px;padding:16px;text-align:center;border:1px solid #2a3a3a;cursor:pointer;position:relative}
-.card-img{height:130px;background:#0E1A1A;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:55px;margin-bottom:10px;position:relative}
-.heart-btn{position:absolute;top:8px;right:8px;background:#fff;border:none;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;z-index:3}
+.card-img{height:130px;background:#0E1A1A;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;position:relative;flex-direction:column}
+.card-img .bottle{width:58px;height:78px;background:linear-gradient(180deg,#FF6B35,#C94A1A);border-radius:10px 10px 14px 14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:11px;letter-spacing:1px;position:relative}
+.card-img .bottle:before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:20px;height:12px;background:#333;border-radius:4px 4px 0 0}
+.card-img .bottle-label{font-size:10px;line-height:1.2;text-align:center;padding:0 4px}
+.heart-btn{position:absolute;top:8px;right:8px;background:#fff;border:none;height:36px;min-width:36px;padding:0 8px;border-radius:30px;font-size:13px;font-weight:800;cursor:pointer;z-index:3;color:#111}
 .heart-btn.active{background:#FF3B30;color:#fff}
 .card h3{font-size:18px}.card p{color:#aaa;font-size:13px;margin:5px 0}
 .price{font-size:19px;font-weight:900;color:#FF6B35;margin:8px 0}
@@ -54,9 +58,11 @@ a{text-decoration:none}
 .rec-banner{background:linear-gradient(135deg,#7C4DFF,#B388FF);border-radius:16px;padding:22px;text-align:center;margin-bottom:20px}
 .wish-banner{background:linear-gradient(135deg,#FF6B81,#FF3B30);border-radius:16px;padding:22px;text-align:center;margin-bottom:20px}
 .prod{display:grid;grid-template-columns:1fr 1fr;gap:22px;background:#162626;border-radius:16px;padding:22px}
-.prod-img{height:300px;background:#0E1A1A;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:100px}
+.prod-img{height:300px;background:#0E1A1A;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.prod-img .bottle-big{width:110px;height:150px;background:linear-gradient(180deg,#FF6B35,#C94A1A);border-radius:14px 14px 18px 18px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;letter-spacing:1px;position:relative;font-size:13px;text-align:center;padding:10px}
+.prod-img .bottle-big:before{content:"";position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:34px;height:18px;background:#333;border-radius:5px 5px 0 0}
 .prod h1{font-size:28px}.prod p{color:#ccc;font-size:14px;margin:8px 0}
-.stars{color:#FFC107;font-size:18px}
+.stars{color:#FFC107;font-size:16px}
 .review{background:#0E1A1A;border-radius:12px;padding:14px;margin-top:10px}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50}
 .drawer{display:none;position:fixed;top:0;right:0;width:92%;max-width:400px;height:100%;background:#fff;color:#111;z-index:60;padding:22px;overflow-y:auto}
@@ -90,122 +96,117 @@ footer{background:#071111;padding:18px 0;text-align:center;color:#888;font-size:
 <body>
 
 <div class="nav"><div class="container nav-inner">
-<div class="logo" onclick="showPage('home')"><img src="logo.jpg"><div><b>SOKHULU</b><span>PERFUMES • smell fresh for less</span></div></div>
+<div class="logo" onclick="showPage('home')"><img src="logo.jpg"><div><b>SOKHULU</b><span>PERFUMES - smell fresh for less</span></div></div>
 <div class="top-search">
-<input id="topSearchInput" type="text" placeholder=" Search perfume..." oninput="doTopSearch(this.value)" onfocus="doTopSearch(this.value)">
-<span class="icon"></span>
+<input id="topSearchInput" type="text" placeholder="Search perfume..." oninput="doTopSearch(this.value)" onfocus="doTopSearch(this.value)">
+<span class="icon">Search</span>
 <div id="topResults" class="top-results"></div>
 </div>
 <div class="nav-right">
-<button class="catalog-btn" onclick="openCatalogDrawer()">☰ Catalog</button>
-<button class="wish-btn" onclick="openWishlist()"> (<span id="wishCount">0</span>)</button>
-<button class="cart-btn" onclick="openCart()"> (<span id="cartCount">0</span>) - R<span id="cartTotalTop">0</span></button>
-<button class="account-btn" id="accountBtn" onclick="openAccount()"> Account</button>
+<button class="catalog-btn" onclick="openCatalogDrawer()">Catalog</button>
+<button class="wish-btn" onclick="openWishlist()">Wishlist (<span id="wishCount">0</span>)</button>
+<button class="cart-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>) - R<span id="cartTotalTop">0</span></button>
+<button class="account-btn" id="accountBtn" onclick="openAccount()">Account</button>
 </div></div></div>
 
 <div id="home" class="page active"><div class="container">
-<div class="hero"><img src="logo.jpg"><h1>Smell Fresh <span>For Less</span></h1><p>Premium perfumes that last all day, without the premium price.</p><button class="btn" onclick="openCatalogDrawer()">Browse Catalog →</button>
+<div class="hero"><img src="logo.jpg"><h1>Smell Fresh <span>For Less</span></h1><p>Premium perfumes that last all day, without the premium price.</p><button class="btn" onclick="openCatalogDrawer()">Browse Catalog</button>
 <div id="welcomeBanner" style="display:none;background:#162626;border:1px solid #FF6B35;border-radius:14px;padding:14px;margin:16px auto;max-width:560px"></div>
 </div>
-<div class="section"><h2> Trending Now</h2><p class="sub">Most ordered this week.</p><div class="grid" id="trendHomeGrid"></div><p style="text-align:center;margin-top:14px"><button class="btn-white" onclick="showPage('trending')">See All Trending →</button></p></div>
-<div class="section"><h2> New In</h2><p class="sub">Fresh drops. Be the first to try them.</p><div class="grid" id="newHomeGrid"></div><p style="text-align:center;margin-top:14px"><button class="btn-white" onclick="showPage('newin')">See All New In →</button></p></div>
-<div class="section"><h2> Recommended For You</h2><p class="sub">Our picks — best value + best smell.</p><div class="grid" id="recHomeGrid"></div><p style="text-align:center;margin-top:14px"><button class="btn-white" onclick="showPage('recommendations')">See All Recommendations →</button></p></div>
-<div class="section"><h2> Signature Perfumes of the Month</h2><p class="sub">Our best-sellers this month.</p><div class="grid" id="signatureGrid"></div></div>
-<div class="section"><div class="how"><h2 style="color:#111">How Ordering Works</h2><div class="steps"><div class="step"><b>1. Create Account</b><br>Save wishlist & orders</div><div class="step"><b>2. Checkout</b><br>Fill in your delivery address</div><div class="step"><b>3. We Deliver</b><br>We confirm on WhatsApp</div></div></div></div>
+<div class="section"><h2>Trending Now</h2><p class="sub">Most ordered this week.</p><div class="grid" id="trendHomeGrid"></div><p style="text-align:center;margin-top:14px"><button class="btn-white" onclick="showPage('trending')">See All Trending</button></p></div>
+<div class="section"><h2>New In</h2><p class="sub">Fresh drops. Be the first to try them.</p><div class="grid" id="newHomeGrid"></div><p style="text-align:center;margin-top:14px"><button class="btn-white" onclick="showPage('newin')">See All New In</button></p></div>
+<div class="section"><h2>Recommended For You</h2><p class="sub">Our picks - best value + best smell.</p><div class="grid" id="recHomeGrid"></div><p style="text-align:center;margin-top:14px"><button class="btn-white" onclick="showPage('recommendations')">See All Recommendations</button></p></div>
+<div class="section"><h2>Signature Perfumes of the Month</h2><p class="sub">Our best-sellers this month.</p><div class="grid" id="signatureGrid"></div></div>
+<div class="section"><div class="how"><h2 style="color:#111">How Ordering Works</h2><div class="steps"><div class="step"><b>1. Create Account</b><br>Save wishlist and orders</div><div class="step"><b>2. Checkout</b><br>Fill in your delivery address</div><div class="step"><b>3. We Deliver</b><br>We confirm on WhatsApp</div></div></div></div>
 </div></div>
 
-<div id="catalog" class="page"><div class="container"><div class="section"><div class="cat-banner"><h2>Our Own Made Perfumes Catalog</h2><p>Handmade by Sokhulu. All our own perfumes in one place.</p></div><div class="grid" id="allGrid"></div></div></div></div>
-<div id="forhim" class="page"><div class="container"><div class="section"><h2>For Him </h2><p class="sub">Bold, woody & strong.</p><div class="grid" id="himGrid"></div></div></div></div>
-<div id="forher" class="page"><div class="container"><div class="section"><h2>For Her </h2><p class="sub">Floral, sweet & soft.</p><div class="grid" id="herGrid"></div></div></div></div>
-<div id="unisex" class="page"><div class="container"><div class="section"><h2>Unisex </h2><p class="sub">Fresh & clean — for everyone.</p><div class="grid" id="unisexGrid"></div></div></div></div>
-<div id="newin" class="page"><div class="container"><div class="section"><div class="new-banner"><h2> New In — Just Arrived</h2><p>Our newest handmade perfumes.</p></div><div class="grid" id="newGrid"></div></div></div></div>
-<div id="trending" class="page"><div class="container"><div class="section"><div class="trend-banner"><h2> Trending Now</h2><p>Most ordered & most searched this week.</p></div><div class="grid" id="trendGrid"></div></div></div></div>
-<div id="recommendations" class="page"><div class="container"><div class="section"><div class="rec-banner"><h2> Recommended For You</h2><p>Hand-picked by Sokhulu. Start here if you're not sure.</p></div><div class="grid" id="recPageGrid"></div></div></div></div>
-<div id="wishlistPage" class="page"><div class="container"><div class="section"><div class="wish-banner"><h2> My Wishlist</h2><p>Perfumes you saved for later. Tap Add To Cart when you're ready.</p></div><div class="grid" id="wishPageGrid"></div></div></div></div>
+<div id="catalog" class="page"><div class="container"><div class="section"><div class="cat-banner"><h2>Sokhulu Perfumes Catalog</h2><p>Our very onw perfumes, handmade by Sokhulu fragrance. All our own perfumes in one place.</p></div><div class="grid" id="allGrid"></div></div></div></div>
+<div id="forhim" class="page"><div class="container"><div class="section"><h2>For Him</h2><p class="sub">Bold, woody and strong.</p><div class="grid" id="himGrid"></div></div></div></div>
+<div id="forher" class="page"><div class="container"><div class="section"><h2>For Her</h2><p class="sub">Floral, sweet and soft.</p><div class="grid" id="herGrid"></div></div></div></div>
+<div id="unisex" class="page"><div class="container"><div class="section"><h2>Unisex</h2><p class="sub">Fresh and clean - for everyone.</p><div class="grid" id="unisexGrid"></div></div></div></div>
+<div id="newin" class="page"><div class="container"><div class="section"><div class="new-banner"><h2>New In - Just Arrived</h2><p>Our newest handmade perfumes.</p></div><div class="grid" id="newGrid"></div></div></div></div>
+<div id="trending" class="page"><div class="container"><div class="section"><div class="trend-banner"><h2>Trending Now</h2><p>Most ordered and most searched this week.</p></div><div class="grid" id="trendGrid"></div></div></div></div>
+<div id="recommendations" class="page"><div class="container"><div class="section"><div class="rec-banner"><h2>Recommended For You</h2><p>Hand-picked by Sokhulu. Start here if you're not sure.</p></div><div class="grid" id="recPageGrid"></div></div></div></div>
+<div id="wishlistPage" class="page"><div class="container"><div class="section"><div class="wish-banner"><h2>My Wishlist</h2><p>Perfumes you saved for later. Tap Add To Cart when you're ready.</p></div><div class="grid" id="wishPageGrid"></div></div></div></div>
 
-<!-- MY ACCOUNT PAGE -->
 <div id="accountPage" class="page"><div class="container"><div class="section">
-<div style="background:#162626;border-radius:16px;padding:22px;text-align:center"><h2> My Account</h2><p id="accountInfo" style="color:#aaa"></p><button class="btn" onclick="openAuthModal()" id="loginBtn2" style="display:none;margin-top:10px">Login / Create Account</button><button onclick="logout()" id="logoutBtn2" style="background:#c00;color:#fff;border:none;padding:10px 18px;border-radius:30px;cursor:pointer;margin-top:10px">Logout</button></div>
-<h2 style="margin-top:22px"> My Order History</h2><div id="orderHistory"></div>
-<h2 style="margin-top:22px"> My Saved Wishlist</h2><div class="grid" id="wishAccountGrid" style="margin-top:12px"></div>
+<div style="background:#162626;border-radius:16px;padding:22px;text-align:center"><h2>My Account</h2><p id="accountInfo" style="color:#aaa"></p><button class="btn" onclick="openAuthModal()" id="loginBtn2" style="display:none;margin-top:10px">Login / Create Account</button><button onclick="logout()" id="logoutBtn2" style="background:#c00;color:#fff;border:none;padding:10px 18px;border-radius:30px;cursor:pointer;margin-top:10px">Logout</button></div>
+<h2 style="margin-top:22px">My Order History</h2><div id="orderHistory"></div>
+<h2 style="margin-top:22px">My Saved Wishlist</h2><div class="grid" id="wishAccountGrid" style="margin-top:12px"></div>
 </div></div></div>
 
 <div id="product" class="page"><div class="container"><div class="section">
-<button class="btn-white" onclick="goBack()">← Back</button>
+<button class="btn-white" onclick="goBack()">Back</button>
 <div id="productDetail" style="margin-top:15px"></div>
-<h2 style="margin-top:25px">You May Also Like — Recommendations</h2>
+<h2 style="margin-top:25px">You May Also Like - Recommendations</h2>
 <div class="grid" id="recGrid" style="margin-top:12px"></div>
 </div></div></div>
 
-<div class="container" style="text-align:center;padding:20px"><h2>Questions?</h2><p style="color:#aaa;margin:6px 0 12px">WhatsApp us — we reply fast.</p><a class="btn-green" href="https://wa.me/27649568297">WhatsApp Us</a></div>
-<footer>© 2026 Sokhulu Perfumes • Smell Fresh For Less • Website by Goshen Website Builder</footer>
+<div class="container" style="text-align:center;padding:20px"><h2>Questions?</h2><p style="color:#aaa;margin:6px 0 12px">WhatsApp us - we reply fast.</p><a class="btn-green" href="https://wa.me/27649568297">WhatsApp Us</a></div>
+<footer>© 2026 Sokhulu Perfumes - Smell Fresh For Less - Website by Goshen Website Builder</footer>
 
-<!-- AUTH MODAL -->
 <div class="auth-modal" id="authModal"><div class="auth-box">
-<button onclick="closeAuthModal()" style="float:right;background:#eee;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer">✕</button>
+<button onclick="closeAuthModal()" style="float:right;background:#eee;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer">X</button>
 <div id="loginForm">
-<h2>Welcome Back </h2><p style="color:#666;font-size:13px">Login to see your cart, wishlist & orders.</p>
+<h2>Welcome Back</h2><p style="color:#666;font-size:13px">Login to see your cart, wishlist and orders.</p>
 <label>Email</label><input id="loginEmail" type="email" placeholder="you@email.com">
-<label>Password</label><input id="loginPass" type="password" placeholder="••••••••">
+<label>Password</label><input id="loginPass" type="password" placeholder="Password">
 <p id="loginError" style="color:#c00;font-size:13px;display:none;margin-top:8px"></p>
-<button class="btn" style="width:100%;margin-top:14px" onclick="doLogin()">Login →</button>
+<button class="btn" style="width:100%;margin-top:14px" onclick="doLogin()">Login</button>
 <p style="text-align:center;font-size:13px;margin-top:12px">No account? <a href="#" onclick="switchAuth('signup');return false" style="color:#FF6B35;font-weight:800">Create Account</a></p>
 </div>
 <div id="signupForm" style="display:none">
-<h2>Create Account </h2><p style="color:#666;font-size:13px">Save your wishlist, cart & order history.</p>
+<h2>Create Account</h2><p style="color:#666;font-size:13px">Save your wishlist, cart and order history.</p>
 <label>Full Name *</label><input id="signName" type="text" placeholder="Thandi Molefe">
 <label>Phone / WhatsApp *</label><input id="signPhone" type="tel" placeholder="071 123 4567">
 <label>Email *</label><input id="signEmail" type="email" placeholder="you@email.com">
 <label>Password *</label><input id="signPass" type="password" placeholder="Create password (4+ chars)">
 <p id="signupError" style="color:#c00;font-size:13px;display:none;margin-top:8px"></p>
-<button class="btn" style="width:100%;margin-top:14px" onclick="doSignup()">Create My Account →</button>
+<button class="btn" style="width:100%;margin-top:14px" onclick="doSignup()">Create My Account</button>
 <p style="text-align:center;font-size:13px;margin-top:12px">Already have account? <a href="#" onclick="switchAuth('login');return false" style="color:#FF6B35;font-weight:800">Login</a></p>
 </div>
 </div></div>
 
-<!-- CATALOG DRAWER -->
 <div class="overlay" id="catOverlay" onclick="closeCatalogDrawer()"></div>
 <div class="drawer" id="catDrawer">
-<button class="close" onclick="closeCatalogDrawer()">✕</button>
-<h2> Catalog</h2>
+<button class="close" onclick="closeCatalogDrawer()">X</button>
+<h2>Catalog</h2>
 <p style="color:#666;font-size:13px">Search or choose a category.</p>
-<div class="search-box"><input id="searchInput" type="text" placeholder=" Search perfume..." oninput="doSearch(this.value)"></div>
+<div class="search-box"><input id="searchInput" type="text" placeholder="Search perfume..." oninput="doSearch(this.value)"></div>
 <div id="searchResults" class="search-results"></div>
-<div class="cat-link" onclick="goToCatalog('accountPage')" style="background:#FFF8E0;border-color:#FFC107"><div><b> My Account</b><small>Login, orders & saved items</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('wishlistPage')" style="background:#FFE8EC;border-color:#FF6B81"><div><b> My Wishlist</b><small>Saved perfumes for later</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('trending')" style="background:#FFE8E8;border-color:#FF3B30"><div><b> Trending</b><small>Most ordered this week</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('recommendations')" style="background:#F0EBFF;border-color:#7C4DFF"><div><b> Recommendations</b><small>Our picks for you</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('newin')" style="background:#E8FDF0;border-color:#25D366"><div><b> New In</b><small>Just arrived</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('catalog')"><div><b> Our Own Made Perfumes Catalog</b><small>All our handmade perfumes</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('forhim')"><div><b> For Him</b><small>Bold, woody & strong</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('forher')"><div><b> For Her</b><small>Floral, sweet & soft</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('unisex')"><div><b> Unisex</b><small>Fresh & clean</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('home')"><div><b> Signature of the Month</b><small>Best-sellers</small></div><span>→</span></div>
+<div class="cat-link" onclick="goToCatalog('accountPage')" style="background:#FFF8E0;border-color:#FFC107"><div><b>My Account</b><small>Login, orders and saved items</small></div><span>></span></div>
+<div class="cat-link" onclick="goToCatalog('wishlistPage')" style="background:#FFE8EC;border-color:#FF6B81"><div><b>My Wishlist</b><small>Saved perfumes for later</small></div><span>></span></div>
+<div class="cat-link" onclick="goToCatalog('trending')" style="background:#FFE8E8;border-color:#FF3B30"><div><b>Trending</b><small>Most ordered this week</small></div><span>></span></div>
+<div class="cat-link" onclick="goToCatalog('recommendations')" style="background:#F0EBFF;border-color:#7C4DFF"><div><b>Recommendations</b><small>Our picks for you</small></div><span>></span></div>
+<div class="cat-link" onclick="goToCatalog('newin')" style="background:#E8FDF0;border-color:#25D366"><div><b>New In</b><small>Just arrived</small></div><span>></span></div>
+<div class="cat-link" onclick="goToCatalog('catalog')"><div><b>Sokhulu Perfumes Catalog</b><small>All our inhouse-made perfumes</small></div><span>></span></div>
+<div class="cat-link" onclick="goToCatalog('forhim')"><div><b>For Him</b><small>Bold, woody and strong</small></div><span>></span></div>
+<div class="cat-link" onclick="goToCatalog('forher')"><div><b>For Her</b><small>Floral, sweet and soft</small></div><span>></span></div>
+<div class="cat-link" onclick="goToCatalog('unisex')"><div><b>Unisex</b><small>Fresh and clean</small></div><span>></span></div>
+<div class="cat-link" onclick="goToCatalog('home')"><div><b>Signature of the Month</b><small>Best-sellers</small></div><span>></span></div>
 </div>
 
-<!-- WISHLIST DRAWER -->
 <div class="overlay" id="wishOverlay" onclick="closeWishlist()"></div>
-<div class="drawer" id="wishDrawer"><button class="close" onclick="closeWishlist()">✕</button><h2>🤍 My Wishlist</h2><p style="color:#666;font-size:13px">Saved for later. Tap Add to Cart when ready.</p><div id="wishItems"></div><button onclick="closeWishlist();showPage('wishlistPage')" style="width:100%;margin-top:14px;padding:11px;border-radius:30px;border:1px solid #ddd;background:#fff;cursor:pointer">View Full Wishlist Page →</button></div>
+<div class="drawer" id="wishDrawer"><button class="close" onclick="closeWishlist()">X</button><h2>My Wishlist</h2><p style="color:#666;font-size:13px">Saved for later. Tap Add to Cart when ready.</p><div id="wishItems"></div><button onclick="closeWishlist();showPage('wishlistPage')" style="width:100%;margin-top:14px;padding:11px;border-radius:30px;border:1px solid #ddd;background:#fff;cursor:pointer">View Full Wishlist Page</button></div>
 
-<!-- CART + CHECKOUT DRAWER -->
 <div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
 <div class="drawer" id="cartDrawer">
-<button class="close" onclick="closeCart()">✕</button>
-<h2>🛒 Your Cart</h2>
-<div id="accountPrompt" style="display:none;background:#FFF8E0;border:1px solid #FFC107;border-radius:10px;padding:10px;font-size:13px;margin-top:10px"> <b>Login to save your cart</b> — <a href="#" onclick="openAuthModal();return false" style="color:#FF6B35;font-weight:800">Create free account</a> so you don't lose it.</div>
+<button class="close" onclick="closeCart()">X</button>
+<h2>Your Cart</h2>
+<div id="accountPrompt" style="display:none;background:#FFF8E0;border:1px solid #FFC107;border-radius:10px;padding:10px;font-size:13px;margin-top:10px"><b>Login to save your cart</b> - <a href="#" onclick="openAuthModal();return false" style="color:#FF6B35;font-weight:800">Create free account</a> so you don't lose it.</div>
 <div id="cartItems"></div>
 <div style="margin-top:14px;font-weight:900;font-size:18px">Subtotal: R<span id="cartTotal">0</span></div>
 <div id="deliveryFeeText" style="font-size:13px;color:#666;margin-top:4px">Delivery fee calculated at checkout</div>
 <div style="margin-top:6px;font-weight:900;font-size:19px">Total: R<span id="cartGrandTotal">0</span></div>
 
 <div class="checkout-box">
-<h3> Checkout — Your Details</h3>
+<h3>Checkout - Your Details</h3>
 <label>Full Name *</label><input id="custName" type="text" placeholder="e.g. Thandi Molefe">
 <label>Phone / WhatsApp Number *</label><input id="custPhone" type="tel" placeholder="e.g. 071 123 4567">
 <label>Delivery Method *</label>
 <select id="deliveryMethod" onchange="updateTotals()">
-<option value="Collect - Free">Collect - Free (Randburg)</option>
-<option value="Delivery in Gauteng - R80" selected>Delivery in Gauteng - R80</option>
+<option value="Collect - Free">Collect - Free (Durban)</option>
+<option value="Delivery in Gauteng - R80" selected>Delivery in Durban - R80</option>
 <option value="Nationwide Delivery - R120">Nationwide Delivery - R120</option>
 </select>
 <label>Street Address *</label><input id="custAddress" type="text" placeholder="e.g. 12 Main Road, Flat 3">
@@ -220,20 +221,20 @@ footer{background:#071111;padding:18px 0;text-align:center;color:#888;font-size:
 </select>
 <label>Order Notes (Optional)</label><textarea id="custNotes" rows="2" placeholder="e.g. Leave at gate, call on arrival"></textarea>
 <p id="checkoutError" style="color:#c00;font-size:13px;margin-top:8px;display:none">Please fill in Name, Phone, Address, Suburb and City.</p>
-<button class="btn" style="width:100%;margin-top:14px" onclick="alert('Demo: Connect Yoco / PayFast payment link here')">Pay Now With Card →</button>
-<a class="btn-green" id="waOrder" href="#" onclick="return sendWhatsAppOrder(event)" style="width:100%;text-align:center;margin-top:10px;display:block">Send Order on WhatsApp →</a>
+<button class="btn" style="width:100%;margin-top:14px" onclick="alert('Demo: Connect Yoco / PayFast payment link here')">Pay Now With Card</button>
+<a class="btn-green" id="waOrder" href="#" onclick="return sendWhatsAppOrder(event)" style="width:100%;text-align:center;margin-top:10px;display:block">Send Order on WhatsApp</a>
 </div>
 <button onclick="closeCart()" style="width:100%;margin-top:12px;padding:10px;border-radius:30px;border:1px solid #ddd;background:#fff;cursor:pointer">Continue Shopping</button>
 </div>
 
 <script>
 const PRODUCTS=[
-{id:1,name:"Perfume 1",cat:"women",emoji:"demo",price:350,isNew:false,isTrending:true,isRec:true,tag:"TRENDING • FOR HER",desc:"A soft floral scent that stays fresh all day. Perfect for work, church and everyday wear.",notes:"Top: Jasmine • Heart: Rose • Base: Vanilla",reviews:[{n:"Thandi M.",t:"Smells so expensive! I got compliments the whole day."},{n:"Zanele K.",t:"Lasts from morning to evening."}]},
-{id:2,name:"Perfume 2",cat:"men",emoji:"demo",price:350,isNew:false,isTrending:true,isRec:true,tag:"TRENDING • FOR HIM",desc:"A bold woody scent for confident men. Strong at first, smooth after.",notes:"Top: Bergamot • Heart: Cedarwood • Base: Musk",reviews:[{n:"Sipho D.",t:"This one is fire. People keep asking what I'm wearing."}]},
-{id:3,name:"Perfume 3",cat:"unisex",emoji:"demo",price:350,isNew:false,isTrending:false,isRec:true,tag:"RECOMMENDED • UNISEX",desc:"Fresh and clean unisex scent. Loved by both men and women.",notes:"Top: Citrus • Heart: Lavender • Base: Amber",reviews:[{n:"Naledi P.",t:"Me and my boyfriend share this one! So fresh."}]},
-{id:4,name:"Perfume 4",cat:"women",emoji:"demo",price:350,isNew:true,isTrending:false,isRec:false,tag:"FOR HER • NEW",desc:"NEW IN — Sweet rose scent with a warm finish. Romantic and feminine.",notes:"Top: Rose • Heart: Peony • Base: Caramel",reviews:[{n:"Ayesha S.",t:"Sweet but not too strong. I love it!"}]},
-{id:5,name:"Perfume 5",cat:"men",emoji:"demo",price:350,isNew:true,isTrending:true,isRec:false,tag:"FOR HIM • NEW • TRENDING",desc:"NEW + TRENDING — Deep and powerful. For the man who wants to be noticed.",notes:"Top: Black Pepper • Heart: Leather • Base: Oud",reviews:[{n:"Bongani L.",t:"Very strong, one spray is enough."}]},
-{id:6,name:"Perfume 6",cat:"unisex",emoji:"demo",price:350,isNew:false,isTrending:false,isRec:true,tag:"RECOMMENDED • UNISEX",desc:"Citrus fresh — perfect for summer and daily use.",notes:"Top: Lemon • Heart: Orange • Base: White Musk",reviews:[{n:"Lerato M.",t:"Perfect for everyday. Fresh and light."}]},
+{id:1,name:"Perfume 1",cat:"women",price:350,isNew:false,isTrending:true,isRec:true,tag:"TRENDING - FOR HER",desc:"A soft floral scent that stays fresh all day. Perfect for work, church and everyday wear.",notes:"Top: Jasmine - Heart: Rose - Base: Vanilla",reviews:[{n:"Thandi M.",t:"Smells so expensive! I got compliments the whole day."},{n:"Zanele K.",t:"Lasts from morning to evening."}]},
+{id:2,name:"Perfume 2",cat:"men",price:350,isNew:false,isTrending:true,isRec:true,tag:"TRENDING - FOR HIM",desc:"A bold woody scent for confident men. Strong at first, smooth after.",notes:"Top: Bergamot - Heart: Cedarwood - Base: Musk",reviews:[{n:"Sipho D.",t:"This one is fire. People keep asking what I'm wearing."}]},
+{id:3,name:"Perfume 3",cat:"unisex",price:350,isNew:false,isTrending:false,isRec:true,tag:"RECOMMENDED - UNISEX",desc:"Fresh and clean unisex scent. Loved by both men and women.",notes:"Top: Citrus - Heart: Lavender - Base: Amber",reviews:[{n:"Naledi P.",t:"Me and my boyfriend share this one! So fresh."}]},
+{id:4,name:"Perfume 4",cat:"women",price:350,isNew:true,isTrending:false,isRec:false,tag:"FOR HER - NEW",desc:"NEW IN - Sweet rose scent with a warm finish. Romantic and feminine.",notes:"Top: Rose - Heart: Peony - Base: Caramel",reviews:[{n:"Ayesha S.",t:"Sweet but not too strong. I love it!"}]},
+{id:5,name:"Perfume 5",cat:"men",price:350,isNew:true,isTrending:true,isRec:false,tag:"FOR HIM - NEW - TRENDING",desc:"NEW + TRENDING - Deep and powerful. For the man who wants to be noticed.",notes:"Top: Black Pepper - Heart: Leather - Base: Oud",reviews:[{n:"Bongani L.",t:"Very strong, one spray is enough."}]},
+{id:6,name:"Perfume 6",cat:"unisex",price:350,isNew:false,isTrending:false,isRec:true,tag:"RECOMMENDED - UNISEX",desc:"Citrus fresh - perfect for summer and daily use.",notes:"Top: Lemon - Heart: Orange - Base: White Musk",reviews:[{n:"Lerato M.",t:"Perfect for everyday. Fresh and light."}]},
 ];
 let lastPage='home';
 let currentUser = JSON.parse(localStorage.getItem('sokhulu_current_user')||'null');
@@ -245,7 +246,6 @@ function loadUserData(){
 }
 function saveUserData(data){
   localStorage.setItem(getUserKey(), JSON.stringify(data));
-  // also keep legacy wishlist for backwards compat
   localStorage.setItem('sokhulu_wish', JSON.stringify(data.wishlist));
 }
 let userData = loadUserData();
@@ -262,23 +262,21 @@ function updateAccountUI(){
   let info=document.getElementById('accountInfo');
   let prompt=document.getElementById('accountPrompt');
   if(currentUser){
-    btn.innerText=' Hi, '+currentUser.name.split(' ')[0];
-    banner.style.display='block'; banner.innerHTML='<b>Welcome back, '+currentUser.name+' </b><br><small>Your wishlist, cart & orders are saved to your account. <span style="color:#FF6B35;cursor:pointer" onclick="showPage(\'accountPage\')">View My Orders →</span></small>';
-    info.innerHTML='<b>'+currentUser.name+'</b><br>'+currentUser.email+' • '+currentUser.phone+'<br><small style="color:#25D366"> Logged in — your cart, wishlist & orders are saved</small>';
+    btn.innerText='Hi, '+currentUser.name.split(' ')[0];
+    banner.style.display='block'; banner.innerHTML='<b>Welcome back, '+currentUser.name+'</b><br><small>Your wishlist, cart and orders are saved to your account. <span style="color:#FF6B35;cursor:pointer" onclick="showPage(\'accountPage\')">View My Orders</span></small>';
+    info.innerHTML='<b>'+currentUser.name+'</b><br>'+currentUser.email+' - '+currentUser.phone+'<br><small style="color:#25D366">Logged in - your cart, wishlist and orders are saved</small>';
     document.getElementById('loginBtn2').style.display='none';
     document.getElementById('logoutBtn2').style.display='inline-block';
     if(prompt) prompt.style.display='none';
-    // auto-fill checkout
     document.getElementById('custName').value=currentUser.name;
     document.getElementById('custPhone').value=currentUser.phone;
     if(currentUser.address){document.getElementById('custAddress').value=currentUser.address||'';document.getElementById('custSuburb').value=currentUser.suburb||'';document.getElementById('custCity').value=currentUser.city||'';document.getElementById('custPostal').value=currentUser.postal||'';}
-    // order history
     let orders=userData.orders||[];
-    document.getElementById('orderHistory').innerHTML=orders.length?orders.slice().reverse().map(o=>`<div class="order-card"><b>${o.date} • ${o.id}</b> • <span style="color:#FF6B35;font-weight:900">R${o.total}</span><br><small>${o.items} • ${o.delivery} • ${o.payment}</small><br><small>${o.address}</small></div>`).join(''):'<p style="color:#888;padding:10px 0">No orders yet. Your orders will appear here after you checkout.</p>';
+    document.getElementById('orderHistory').innerHTML=orders.length?orders.slice().reverse().map(o=>`<div class="order-card"><b>${o.date} - ${o.id}</b> - <span style="color:#FF6B35;font-weight:900">R${o.total}</span><br><small>${o.items} - ${o.delivery} - ${o.payment}</small><br><small>${o.address}</small></div>`).join(''):'<p style="color:#888;padding:10px 0">No orders yet. Your orders will appear here after you checkout.</p>';
   } else {
-    btn.innerText=' Account';
+    btn.innerText='Account';
     banner.style.display='none';
-    info.innerHTML='You are browsing as a guest. Login to save your cart, wishlist & orders.';
+    info.innerHTML='You are browsing as a guest. Login to save your cart, wishlist and orders.';
     document.getElementById('loginBtn2').style.display='inline-block';
     document.getElementById('logoutBtn2').style.display='none';
     if(prompt) prompt.style.display='block';
@@ -300,16 +298,14 @@ function doSignup(){
   if(users[email]){err.style.display='block';err.innerText='This email already has an account. Please Login.';return;}
   users[email]={name,phone,email,pass};
   localStorage.setItem('sokhulu_users',JSON.stringify(users));
-  // migrate guest data to new account
   let guestData=JSON.parse(localStorage.getItem('sokhulu_data_guest')||'{"wishlist":[],"cart":{},"orders":[]}');
   currentUser={name,phone,email};
   localStorage.setItem('sokhulu_current_user',JSON.stringify(currentUser));
-  // move guest cart/wishlist to account
   userData={wishlist:guestData.wishlist||[],cart:guestData.cart||{},orders:[]};
   saveUserData(userData);
   wishlist=new Set(userData.wishlist); cart=userData.cart;
   closeAuthModal(); updateAccountUI(); render(); updateCart(); updateWishUI();
-  alert('Welcome, '+name+'! Your account is created. Your cart & wishlist are now saved.');
+  alert('Welcome, '+name+'! Your account is created. Your cart and wishlist are now saved.');
 }
 function doLogin(){
   let email=document.getElementById('loginEmail').value.trim().toLowerCase();
@@ -330,12 +326,13 @@ function logout(){
 function isWished(id){return wishlist.has(id);}
 function toggleWish(id,ev){if(ev) ev.stopPropagation(); if(wishlist.has(id)) wishlist.delete(id); else wishlist.add(id); persist(); render(); updateWishUI(); updateAccountUI(); if(document.getElementById('product').classList.contains('active')) openProduct(id); }
 function badgeHTML(p){
-  if(p.isTrending) return '<span class="badge badge-trend"> TRENDING</span>';
-  if(p.isNew) return '<span class="badge badge-new"> NEW</span>';
-  if(p.isRec) return '<span class="badge badge-rec"> RECOMMENDED</span>';
+  if(p.isTrending) return '<span class="badge badge-trend">TRENDING</span>';
+  if(p.isNew) return '<span class="badge badge-new">NEW</span>';
+  if(p.isRec) return '<span class="badge badge-rec">RECOMMENDED</span>';
   return '';
 }
-function cardHTML(p){return `<div class="card"><div onclick="openProduct(${p.id})"><button class="heart-btn ${isWished(p.id)?'active':''}" onclick="toggleWish(${p.id},event)">${isWished(p.id)?'':''}</button>${badgeHTML(p)}<div class="card-img">${p.emoji}</div><span class="badge">${p.tag}</span><h3>${p.name}</h3><p>${p.notes.split('•')[0]}</p><div class="price">R${p.price}</div><span class="view-link">View Details →</span></div><button class="btn" onclick="addToCart('${p.name}',${p.price})">Add To Cart +</button></div>`}
+function bottleHTML(name){return `<div class="bottle"><div class="bottle-label">SOKHULU<br>${name}</div></div>`}
+function cardHTML(p){return `<div class="card"><div onclick="openProduct(${p.id})"><button class="heart-btn ${isWished(p.id)?'active':''}" onclick="toggleWish(${p.id},event)">${isWished(p.id)?'❤️ Saved':'Wishlist'}</button>${badgeHTML(p)}<div class="card-img">${bottleHTML(p.name)}</div><span class="badge">${p.tag}</span><h3>${p.name}</h3><p>${p.notes.split('-')[0]}</p><div class="price">R${p.price}</div><span class="view-link">View Details</span></div><button class="btn" onclick="addToCart('${p.name}',${p.price})">Add To Cart</button></div>`}
 function render(){
   document.getElementById('trendHomeGrid').innerHTML=PRODUCTS.filter(p=>p.isTrending).map(cardHTML).join('');
   document.getElementById('trendGrid').innerHTML=PRODUCTS.filter(p=>p.isTrending).map(cardHTML).join('');
@@ -349,12 +346,12 @@ function render(){
   document.getElementById('herGrid').innerHTML=PRODUCTS.filter(p=>p.cat==='women').map(cardHTML).join('');
   document.getElementById('unisexGrid').innerHTML=PRODUCTS.filter(p=>p.cat==='unisex').map(cardHTML).join('');
   let wished=PRODUCTS.filter(p=>wishlist.has(p.id));
-  document.getElementById('wishPageGrid').innerHTML=wished.length?wished.map(cardHTML).join(''):'<p style="text-align:center;color:#aaa;padding:30px">Your wishlist is empty. Check top right box on any perfume to save it here.</p>';
+  document.getElementById('wishPageGrid').innerHTML=wished.length?wished.map(cardHTML).join(''):'<p style="text-align:center;color:#aaa;padding:30px">Your wishlist is empty. Tap Wishlist on any perfume to save it here.</p>';
 }
 function updateWishUI(){
   document.getElementById('wishCount').innerText=wishlist.size;
   let wished=PRODUCTS.filter(p=>wishlist.has(p.id));
-  let html=wished.length?wished.map(p=>`<div class="wish-item"><div>${p.emoji} <b>${p.name}</b><br><small>R${p.price} • ${p.tag}</small></div><div><button class="btn" style="padding:8px 12px;font-size:13px" onclick="addToCart('${p.name}',${p.price})">Add To Cart</button><br><button onclick="toggleWish(${p.id})" style="background:none;border:none;color:#c00;font-size:12px;cursor:pointer;margin-top:4px">Remove ✕</button></div></div>`).join(''):'<p style="padding:15px 0;color:#888">Wishlist is empty. Tap 🤍 on any perfume to save it.</p>';
+  let html=wished.length?wished.map(p=>`<div class="wish-item"><div><b>${p.name}</b><br><small>R${p.price} - ${p.tag}</small></div><div><button class="btn" style="padding:8px 12px;font-size:13px" onclick="addToCart('${p.name}',${p.price})">Add To Cart</button><br><button onclick="toggleWish(${p.id})" style="background:none;border:none;color:#c00;font-size:12px;cursor:pointer;margin-top:4px">Remove X</button></div></div>`).join(''):'<p style="padding:15px 0;color:#888">Wishlist is empty. Tap Wishlist on any perfume to save it.</p>';
   document.getElementById('wishItems').innerHTML=html;
   render();
 }
@@ -370,25 +367,25 @@ function doTopSearch(q){
   if(!q){box.style.display='none';return;}
   let found=PRODUCTS.filter(p=>(p.name+' '+p.desc+' '+p.notes+' '+p.tag).toLowerCase().includes(q));
   if(!found.length){box.style.display='block';box.innerHTML='<div style="padding:14px;font-size:13px;color:#888">No perfume found.</div>';return;}
-  box.style.display='block'; box.innerHTML=found.map(p=>`<div class="s-item" onclick="selectTopResult(${p.id})"><div>${p.emoji} <b>${p.name}</b><br><small>${p.tag}</small></div><div style="color:#FF6B35;font-weight:900">R${p.price} →</div></div>`).join('');
+  box.style.display='block'; box.innerHTML=found.map(p=>`<div class="s-item" onclick="selectTopResult(${p.id})"><div><b>${p.name}</b><br><small>${p.tag}</small></div><div style="color:#FF6B35;font-weight:900">R${p.price}</div></div>`).join('');
 }
 function selectTopResult(id){document.getElementById('topResults').style.display='none';document.getElementById('topSearchInput').value='';openProduct(id);}
-function doSearch(q){q=q.toLowerCase().trim();let box=document.getElementById('searchResults');if(!q){box.innerHTML='';return;}let f=PRODUCTS.filter(p=>(p.name+' '+p.desc+' '+p.notes+' '+p.tag).toLowerCase().includes(q));box.innerHTML=f.length?f.map(p=>`<div class="search-item" onclick="closeCatalogDrawer();openProduct(${p.id})"><div>${p.emoji} <b>${p.name}</b></div><div style="color:#FF6B35;font-weight:900">R${p.price} →</div></div>`).join(''):'<p style="font-size:13px;color:#888">No perfume found.</p>';}
+function doSearch(q){q=q.toLowerCase().trim();let box=document.getElementById('searchResults');if(!q){box.innerHTML='';return;}let f=PRODUCTS.filter(p=>(p.name+' '+p.desc+' '+p.notes+' '+p.tag).toLowerCase().includes(q));box.innerHTML=f.length?f.map(p=>`<div class="search-item" onclick="closeCatalogDrawer();openProduct(${p.id})"><div><b>${p.name}</b></div><div style="color:#FF6B35;font-weight:900">R${p.price}</div></div>`).join(''):'<p style="font-size:13px;color:#888">No perfume found.</p>';}
 document.addEventListener('click',function(e){if(!e.target.closest('.top-search')){document.getElementById('topResults').style.display='none';}});
 function openProduct(id){
   let p=PRODUCTS.find(x=>x.id===id);
   let rec=PRODUCTS.filter(x=>x.id!==id && x.cat===p.cat).concat(PRODUCTS.filter(x=>x.id!==id && x.cat!==p.cat)).slice(0,3);
   document.getElementById('productDetail').innerHTML=`
-  <div class="prod"><div class="prod-img">${p.emoji}</div><div>
-  ${p.isTrending?'<span class="badge" style="background:#FF3B30"> TRENDING</span> ':''}${p.isNew?'<span class="badge" style="background:#25D366"> NEW</span> ':''}<span class="badge">${p.tag}</span>
+  <div class="prod"><div class="prod-img"><div class="bottle-big">SOKHULU<br>${p.name}</div></div><div>
+  ${p.isTrending?'<span class="badge" style="background:#FF3B30">TRENDING</span> ':''}${p.isNew?'<span class="badge" style="background:#25D366">NEW</span> ':''}<span class="badge">${p.tag}</span>
   <h1>${p.name}</h1><div class="stars">⭐⭐⭐⭐⭐ 4.9 (32 reviews)</div>
-  <p><b>Price:</b> <span style="color:#FF6B35;font-size:22px;font-weight:900">R${p.price}</span> • 50ml</p>
+  <p><b>Price:</b> <span style="color:#FF6B35;font-size:22px;font-weight:900">R${p.price}</span> - 50ml</p>
   <p>${p.desc}</p><p><b>Notes:</b> ${p.notes}</p>
-  <p> Long Lasting 8-12 Hours<br> 50ml Bottle<br> Delivery Available</p>
-  <button class="btn" onclick="addToCart('${p.name}',${p.price})" style="margin-top:10px">Add To Cart +</button>
-  <button class="btn-white" onclick="toggleWish(${p.id})" style="margin-left:8px;margin-top:10px">${isWished(p.id)?' Saved to Wishlist':' Add to Wishlist'}</button>
+  <p>Long Lasting 8-12 Hours<br>50ml Bottle<br>Delivery Available</p>
+  <button class="btn" onclick="addToCart('${p.name}',${p.price})" style="margin-top:10px">Add To Cart</button>
+  <button class="btn-white" onclick="toggleWish(${p.id})" style="margin-left:8px;margin-top:10px">${isWished(p.id)?'❤️ Saved to Wishlist':'Add to Wishlist'}</button>
   <a class="btn-green" href="https://wa.me/27649568297?text=Hi%20Sokhulu,%20I%20want%20${encodeURIComponent(p.name)}" style="margin-left:8px">WhatsApp Order</a>
-  <h3 style="margin-top:20px"> Customer Reviews</h3>
+  <h3 style="margin-top:20px">Customer Reviews</h3>
   ${p.reviews.map(r=>`<div class="review"><b>${r.n} ⭐⭐⭐⭐⭐</b><p>${r.t}</p></div>`).join('')}
   </div></div>`;
   document.getElementById('recGrid').innerHTML=rec.map(cardHTML).join('');
@@ -427,31 +424,28 @@ function sendWhatsAppOrder(e){
   if(!name||!phone||!address||!suburb||!city){document.getElementById('checkoutError').style.display='block';return false;}
   document.getElementById('checkoutError').style.display='none';
   let totals=updateTotals();
-  // SAVE ORDER TO ACCOUNT HISTORY
   let orderId='SK-'+Math.floor(1000+Math.random()*9000);
   let itemsText=Object.keys(cart).map(n=>cart[n].qty+' x '+n).join(', ');
   let order={id:orderId,date:new Date().toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric'}),items:itemsText,total:totals.total,delivery,payment,address:address+', '+suburb+', '+city};
   userData.orders=userData.orders||[]; userData.orders.push(order);
-  // SAVE ADDRESS TO USER PROFILE FOR NEXT TIME
   if(currentUser){currentUser.address=address;currentUser.suburb=suburb;currentUser.city=city;currentUser.postal=postal;localStorage.setItem('sokhulu_current_user',JSON.stringify(currentUser)); users[currentUser.email].address=address;users[currentUser.email].suburb=suburb;users[currentUser.email].city=city;users[currentUser.email].postal=postal;localStorage.setItem('sokhulu_users',JSON.stringify(users));}
   persist(); updateAccountUI();
-  // CLEAR CART AFTER ORDER
   let msg='NEW ORDER - Sokhulu Perfumes%0A%0A';
-  msg+='*CUSTOMER DETAILS*%0A';
+  msg+='CUSTOMER DETAILS%0A';
   msg+='Name: '+encodeURIComponent(name)+'%0A';
   msg+='Phone: '+encodeURIComponent(phone)+'%0A';
   msg+='Delivery: '+encodeURIComponent(delivery)+'%0A';
   msg+='Address: '+encodeURIComponent(address+', '+suburb+', '+city+(postal?', '+postal:''))+'%0A';
   msg+='Payment: '+encodeURIComponent(payment)+'%0A';
   if(notes) msg+='Notes: '+encodeURIComponent(notes)+'%0A';
-  msg+='%0A*ORDER ('+orderId+')*%0A';
+  msg+='%0AORDER ('+orderId+')%0A';
   for(let n in cart){let it=cart[n];msg+=encodeURIComponent(it.qty+' x '+n+' - R'+(it.qty*it.price))+'%0A';}
   msg+='%0ASubtotal: R'+totals.subtotal+'%0A';
   msg+='Delivery Fee: R'+totals.fee+'%0A';
-  msg+='*TOTAL: R'+totals.total+'*';
+  msg+='TOTAL: R'+totals.total;
   cart={}; persist(); updateCart();
   window.open('https://wa.me/27649568297?text='+msg,'_blank');
-  alert('Order '+orderId+' saved to your Order History! ');
+  alert('Order '+orderId+' saved to your Order History!');
   return false;
 }
 function openCart(){updateAccountUI();document.getElementById('cartOverlay').style.display='block';document.getElementById('cartDrawer').style.display='block';}
