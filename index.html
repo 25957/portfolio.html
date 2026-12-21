@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -331,7 +330,7 @@ function badgeHTML(p){
   if(p.isRec) return '<span class="badge badge-rec">RECOMMENDED</span>';
   return '';
 }
-function bottleHTML(name){return `<div class="bottle"><div class="bottle-label">SOKHULU<br>${name}</div></div>`}
+function bottleHTML(name){return `<div class="bottle"><div class="bottle-label">demo</div></div>`}
 function cardHTML(p){return `<div class="card"><div onclick="openProduct(${p.id})"><button class="heart-btn ${isWished(p.id)?'active':''}" onclick="toggleWish(${p.id},event)">${isWished(p.id)?'❤️ Saved':'Wishlist'}</button>${badgeHTML(p)}<div class="card-img">${bottleHTML(p.name)}</div><span class="badge">${p.tag}</span><h3>${p.name}</h3><p>${p.notes.split('-')[0]}</p><div class="price">R${p.price}</div><span class="view-link">View Details</span></div><button class="btn" onclick="addToCart('${p.name}',${p.price})">Add To Cart</button></div>`}
 function render(){
   document.getElementById('trendHomeGrid').innerHTML=PRODUCTS.filter(p=>p.isTrending).map(cardHTML).join('');
@@ -376,7 +375,7 @@ function openProduct(id){
   let p=PRODUCTS.find(x=>x.id===id);
   let rec=PRODUCTS.filter(x=>x.id!==id && x.cat===p.cat).concat(PRODUCTS.filter(x=>x.id!==id && x.cat!==p.cat)).slice(0,3);
   document.getElementById('productDetail').innerHTML=`
-  <div class="prod"><div class="prod-img"><div class="bottle-big">SOKHULU<br>${p.name}</div></div><div>
+  <div class="prod"><div class="prod-img"><div class="bottle-big">demo</div></div><div>
   ${p.isTrending?'<span class="badge" style="background:#FF3B30">TRENDING</span> ':''}${p.isNew?'<span class="badge" style="background:#25D366">NEW</span> ':''}<span class="badge">${p.tag}</span>
   <h1>${p.name}</h1><div class="stars">⭐⭐⭐⭐⭐ 4.9 (32 reviews)</div>
   <p><b>Price:</b> <span style="color:#FF6B35;font-size:22px;font-weight:900">R${p.price}</span> - 50ml</p>
