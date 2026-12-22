@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15110e">
+<meta name="description" content="Sokhulu Perfumes — premium handcrafted perfumes that last all day, without the premium price. For Him, For Her and Unisex. Orders confirmed on WhatsApp.">
+<title>Sokhulu Perfumes | Smell Fresh For Less</title>
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f1e7;
+  --cream-2:#efe6d7;
+  --paper:#fffdf8;
+  --ink:#1c1713;
+  --ink-2:#3b332b;
+  --muted:#7a6f63;
+  --line:#e2d7c5;
+  --gold:#b98a44;
+  --gold-2:#d9b06c;
+  --shadow:0 24px 60px -32px rgba(50,34,18,.45);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  color:var(--ink);
+  background:radial-gradient(1000px 520px at 82% -10%, rgba(217,176,108,.18), transparent 62%), var(--cream);
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.container{width:min(1160px,92vw);margin:0 auto}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(247,241,231,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-badge{width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--ink);color:var(--gold-2);flex:0 0 auto}
+.logo-img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-initial{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;line-height:1}
+.logo-text{display:grid;line-height:1}
+.logo-text strong{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700}
+.logo-text span{font-size:9.5px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.nav{display:flex;gap:28px}
+.nav a{position:relative;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink-2);padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .25s ease}
+.nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
+.header-actions{display:flex;align-items:center;gap:8px}
+.bag-btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--cream);border-radius:999px;padding:10px 17px;font-size:13.5px;font-weight:600;transition:transform .2s ease}
+.bag-btn:hover{transform:translateY(-1px)}
+.bag-btn .count{background:var(--gold-2);color:var(--ink);min-width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;padding:0 5px}
+.menu-btn{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;font-size:17px;line-height:1;place-items:center}
+.mobile-nav{display:none;position:absolute;left:0;right:0;top:76px;background:var(--paper);border-bottom:1px solid var(--line);padding:6px 4vw 14px}
+.site-header.menu-open .mobile-nav{display:grid}
+.mobile-nav a{padding:13px 4px;text-decoration:none;font-weight:500;border-bottom:1px solid var(--line)}
+.mobile-nav a:last-child{border-bottom:0}
+
+/* Hero */
+.hero{padding:clamp(16px,2.4vw,26px) 0 0}
+.hero-card{position:relative;overflow:hidden;border-radius:28px;padding:clamp(30px,5.5vw,72px);color:var(--cream);background:radial-gradient(120% 130% at 88% 8%, #3c2c1d 0%, #1b1511 55%, #120e0b 100%);display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.hero-card::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;top:-240px;right:-140px;background:radial-gradient(circle, rgba(217,176,108,.30), transparent 66%);pointer-events:none}
+.hero-card::after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;bottom:-220px;left:-120px;background:radial-gradient(circle, rgba(185,138,68,.20), transparent 68%);pointer-events:none}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{display:inline-block;font-family:Inter,sans-serif;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.hero .eyebrow{color:var(--gold-2)}
+.hero h1{font-size:clamp(44px,7.4vw,86px);margin-top:16px;letter-spacing:-.02em}
+.hero .lead{margin-top:20px;font-size:clamp(16px,1.7vw,19px);line-height:1.6;color:#d9cfc1;max-width:34ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 25px;font-size:14.5px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .2s ease, background .2s ease, border-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,#e7c68d,#b4833f);color:#1a130c}
+.btn-ghost{border-color:rgba(247,241,231,.34);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold-2)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.btn-outline{border-color:var(--line);background:var(--paper);color:var(--ink)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:36px;padding-top:22px;border-top:1px solid rgba(247,241,231,.14);font-size:13px;color:#c9bfb1}
+.hero-meta span{display:inline-flex;align-items:center;gap:9px}
+.hero-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold-2)}
+.hero-art{position:relative;height:min(430px,42vw);min-height:270px;z-index:1}
+.art-bottle{position:absolute;bottom:18px;border-radius:16px 16px 22px 22px;background:linear-gradient(150deg, hsl(var(--h) 58% 72%), hsl(var(--h) 46% 36%));box-shadow:inset -12px 0 22px rgba(0,0,0,.32), inset 12px 0 20px rgba(255,255,255,.25), 0 34px 44px -26px #000;transform:rotate(var(--r))}
+.art-bottle::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:-14%;width:46%;height:16%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#e6c894,#8b6a34)}
+.art-bottle::after{content:"";position:absolute;left:16%;right:16%;bottom:15%;height:30%;border-radius:3px;background:rgba(250,246,239,.9)}
+.art-bottle.b1{left:6%;width:26%;height:66%;--h:28;--r:-8deg;z-index:2}
+.art-bottle.b2{left:37%;width:31%;height:86%;--h:338;--r:3deg;z-index:3}
+.art-bottle.b3{right:5%;width:25%;height:60%;--h:162;--r:9deg;z-index:1}
+
+/* Sections */
+.section{padding:clamp(34px,5vw,64px) 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.rule{display:block;width:38px;height:2px;background:var(--gold);margin-bottom:16px}
+h2{font-size:clamp(30px,4vw,46px)}
+.lede{margin-top:9px;color:var(--muted);font-size:15.5px;max-width:56ch}
+.count-note{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Catalogue filters */
+.filters{display:grid;gap:11px;margin-bottom:22px}
+.filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.filter-label{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;min-width:68px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:var(--ink-2);transition:background .2s ease, color .2s ease, border-color .2s ease}
+.chip:hover{border-color:var(--gold)}
+.chip.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.chip .n{color:var(--muted);font-weight:500;margin-left:5px}
+.chip.active .n{color:#c9bfb1}
+.chip-saved.active{background:#c2503f;border-color:#c2503f}
+
+/* Product grid + cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}
+.empty{grid-column:1/-1;display:grid;gap:14px;justify-items:center;color:var(--muted);padding:34px 0;text-align:center}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px 10px 16px;transition:transform .25s ease, box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-media{position:relative;aspect-ratio:1/1.02;border-radius:13px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(95% 95% at 50% 18%, hsl(var(--h) 52% 89%), hsl(var(--h) 30% 77%))}
+.media-open{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;cursor:pointer}
+.media-open:hover .bottle{transform:translateY(-4px) scale(1.04)}
+.bottle{position:relative;width:40%;aspect-ratio:3/4.1;border-radius:12px 12px 15px 15px;background:linear-gradient(150deg, hsl(var(--h) 58% 66%), hsl(var(--h) 48% 36%));box-shadow:inset -8px 0 16px rgba(0,0,0,.2), inset 8px 0 14px rgba(255,255,255,.3), 0 20px 26px -18px hsl(var(--h) 40% 20% / .85);transition:transform .3s ease}
+.bottle .cap{position:absolute;left:50%;top:-17%;transform:translateX(-50%);width:44%;height:19%;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#e2c189,#8a6932)}
+.bottle .label{position:absolute;left:15%;right:15%;bottom:17%;height:28%;border-radius:3px;background:rgba(255,253,248,.92);display:grid;place-items:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(13px,1.7vw,18px);font-weight:700;color:#221a13;letter-spacing:.06em}
+.bottle-lg{width:min(58%,190px);aspect-ratio:3/4.2}
+.bottle-lg .label{font-size:26px}
+.badge{position:absolute;top:12px;left:12px;z-index:1;background:var(--ink);color:var(--cream);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;font-weight:600;pointer-events:none}
+.wish{position:absolute;top:10px;right:10px;z-index:1;width:34px;height:34px;border-radius:50%;border:1px solid rgba(28,23,19,.12);background:rgba(255,253,248,.88);display:grid;place-items:center;font-size:14px;color:#9a8d7d;transition:color .2s ease, background .2s ease, transform .2s ease}
+.wish:hover{transform:scale(1.08)}
+.wish.on{color:#c2503f;background:#fff}
+.card-body{padding:14px 5px 2px}
+.card-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card-title h3{margin:0}
+.title-btn{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;font-weight:600;line-height:1.1;text-align:left}
+.title-btn:hover{color:var(--gold)}
+.card-title .cat{font-family:Inter,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.notes{color:var(--muted);font-size:13px;margin-top:5px}
+.card-rating{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:11.5px;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:1px;font-size:12.5px;line-height:1}
+.stars.big{font-size:17px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}
+.price{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.add{border:1px solid var(--ink);border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:600;transition:background .2s ease, color .2s ease}
+.add:hover{background:var(--ink);color:var(--cream)}
+
+/* How ordering works */
+.how-panel{position:relative;overflow:hidden;border-radius:28px;padding:clamp(26px,4.6vw,54px);color:var(--cream);background:radial-gradient(110% 130% at 12% 0%, #2b2118 0%, #17120e 58%, #110d0a 100%)}
+.how-panel::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-160px;bottom:-220px;background:radial-gradient(circle, rgba(217,176,108,.22), transparent 68%);pointer-events:none}
+.how-panel .rule{background:var(--gold-2)}
+.how-panel h2{margin-bottom:26px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative;z-index:1}
+.step{background:rgba(247,241,231,.05);border:1px solid rgba(247,241,231,.12);border-radius:16px;padding:24px}
+.step .num{display:block;font-size:38px;line-height:1;color:var(--gold-2)}
+.step h3{font-size:22px;margin:12px 0 5px}
+.step p{color:#bdb2a3;font-size:14px}
+
+/* Why us */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px}
+.why-card .k{display:block;width:34px;height:2px;background:var(--gold);margin-bottom:18px}
+.why-card h3{font-size:24px;margin-bottom:8px}
+.why-card p{color:var(--muted);font-size:14px}
+
+/* Bag drawer */
+.backdrop{position:fixed;inset:0;z-index:60;background:rgba(20,15,11,.5);opacity:0;visibility:hidden;transition:opacity .3s ease, visibility .3s ease}
+.backdrop.open{opacity:1;visibility:visible}
+.bag{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(420px,100%);background:var(--paper);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .38s cubic-bezier(.22,.8,.3,1);box-shadow:-24px 0 60px rgba(30,20,10,.25)}
+.bag.open{transform:none}
+.bag-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.bag-head h3{font-size:25px;font-family:"Cormorant Garamond",Georgia,serif}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:15px;line-height:1}
+.icon-btn:hover{border-color:var(--gold)}
+.bag-items{flex:1;overflow:auto;padding:16px 22px;display:grid;gap:14px;align-content:start}
+.bag-item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.thumb{width:56px;height:64px;border-radius:10px;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%, hsl(var(--h) 52% 88%), hsl(var(--h) 34% 74%))}
+.thumb i{display:block;width:24px;height:34px;border-radius:6px;background:linear-gradient(150deg, hsl(var(--h) 58% 66%), hsl(var(--h) 48% 36%));box-shadow:inset -5px 0 9px rgba(0,0,0,.25)}
+.bag-item h4{margin:0;font-family:Inter,system-ui,sans-serif;font-size:14.5px;font-weight:600}
+.bag-item .m{color:var(--muted);font-size:12px;margin-top:2px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:8px}
+.qty button{width:28px;height:28px;font-size:15px;line-height:1}
+.qty span{min-width:20px;text-align:center;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.line{display:grid;gap:8px;justify-items:end;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.rm{color:var(--muted);font-size:11.5px;text-decoration:underline;font-weight:400}
+.bag-foot{border-top:1px solid var(--line);padding:18px 22px 22px;background:var(--cream)}
+.subtotal{display:flex;justify-content:space-between;font-weight:700;font-size:15.5px;font-variant-numeric:tabular-nums}
+.bag-foot .hint{color:var(--muted);font-size:12px;margin:7px 0 15px}
+.bag-foot .btn{width:100%}
+.bag-empty{display:grid;gap:16px;justify-items:center;text-align:center;padding:42px 10px;color:var(--muted)}
+
+/* Product detail modal */
+.overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;overflow-y:auto;background:rgba(20,15,11,.55);opacity:0;visibility:hidden;transition:opacity .3s ease, visibility .3s ease}
+.overlay.open{opacity:1;visibility:visible}
+.detail{position:relative;width:min(980px,100%);max-height:min(94vh,940px);overflow:auto;background:var(--paper);border-radius:24px;display:grid;grid-template-columns:.92fr 1.08fr;box-shadow:0 40px 90px -40px #000}
+.detail-media{position:relative;display:grid;place-items:center;padding:34px;min-height:280px;background:radial-gradient(95% 95% at 50% 15%, hsl(var(--h) 52% 90%), hsl(var(--h) 30% 78%))}
+.detail-close{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,253,248,.92)}
+.detail-body{padding:clamp(20px,3vw,34px);display:grid;gap:14px;align-content:start}
+.detail-body h2{font-size:clamp(30px,3.4vw,40px)}
+.detail-price-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.price.big{font-size:22px}
+.detail-meta{color:var(--muted);font-size:13px}
+.wish-btn{margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--paper)}
+.wish-btn:hover{border-color:var(--gold)}
+.wish-btn.on{color:#c2503f;border-color:#e9bdb4}
+.detail-desc{color:var(--ink-2);font-size:14.5px;line-height:1.65}
+.detail-sub{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.note-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.note-pill{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:6px 13px;font-size:12.5px;color:var(--ink-2)}
+.detail-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.detail-actions .btn{padding:12px 22px;font-size:14px}
+
+/* Reviews */
+.reviews{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:12px;margin-top:6px}
+.reviews h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px}
+.rating-summary{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:13px;color:var(--muted)}
+.rating-num{font-weight:700;color:var(--ink);font-size:15px}
+.review{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--cream)}
+.review-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.review p{font-size:13.5px;color:var(--ink-2);margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-date{font-size:11.5px;color:var(--muted);margin-top:6px}
+.review-form{display:grid;gap:10px;border:1px dashed var(--line);border-radius:14px;padding:15px;background:var(--cream)}
+.review-form h4{margin:0;font-size:13.5px;font-weight:700}
+.field{display:grid;gap:5px;font-size:12.5px;color:var(--muted)}
+.field input,.field textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px 11px}
+.field textarea{min-height:84px;resize:vertical}
+.star-input{display:flex;gap:2px}
+.star-input button{font-size:24px;line-height:1;color:#cec2ae;transition:color .15s ease, transform .15s ease}
+.star-input button.on{color:var(--gold)}
+.star-input button:hover{transform:scale(1.12)}
+.form-note{font-size:11.5px;color:var(--muted)}
+
+/* Reveal + toast */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease, transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:26px;z-index:95;transform:translate(-50%,18px);background:var(--ink);color:var(--cream);padding:12px 21px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .3s ease, transform .3s ease;box-shadow:0 18px 40px -18px #000;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Footer */
+.site-footer{margin-top:clamp(34px,5vw,64px);background:#120e0b;color:#cbbfae;padding:52px 0 28px}
+.footer-top{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid rgba(247,241,231,.12)}
+.footer-brand{display:grid;gap:10px}
+.footer-brand .logo-text strong{color:var(--cream)}
+.footer-brand .logo-text span{color:#9d9183}
+.footer-brand p{font-size:13.5px;color:#9d9183}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.footer-links a{text-decoration:none;font-size:13.5px;color:#cbbfae}
+.footer-links a:hover{color:var(--gold-2)}
+.fine{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:20px;font-size:12.5px;color:#8d8174}
+
+@media (max-width:960px){
+  .hero-card{grid-template-columns:1fr}
+  .hero-art{order:2;height:280px}
+  .steps,.why-grid{grid-template-columns:1fr}
+  .detail{grid-template-columns:1fr}
+  .detail-media{min-height:230px;padding:24px}
+  .bottle-lg{width:min(40%,140px)}
+}
+@media (max-width:900px){
+  .nav{display:none}
+  .menu-btn{display:grid}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .card{padding:8px 8px 13px;border-radius:15px}
+  .card-body{padding:11px 3px 0}
+  .card-title{flex-direction:column;gap:0}
+  .title-btn{font-size:18px}
+  .notes{font-size:11.5px}
+  .card-foot{gap:6px}
+  .price{font-size:14px}
+  .add{padding:7px 12px;font-size:11.5px}
+  .badge{font-size:9px;padding:4px 8px}
+  .wish{width:30px;height:30px;font-size:12.5px}
+  .footer-top{flex-direction:column}
+  .overlay{padding:0;align-items:end}
+  .detail{max-height:96vh;border-radius:20px 20px 0 0;width:100%}
+}
+@media (max-width:400px){
+  .card-foot{flex-direction:column;align-items:stretch;gap:8px}
+  .add{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.card,.wish,.bag,.backdrop,.toast,.bag-btn,.bottle,.chip,.star-input button{transition:none}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="Sokhulu Perfumes — home">
+      <span class="logo-badge">
+        <img class="logo-img" src="logo.jpg" alt="" width="46" height="46" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+        <span class="logo-initial" hidden aria-hidden="true">S</span>
+      </span>
+      <span class="logo-text"><strong>Sokhulu</strong><span>Perfumes</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#catalogue">Shop</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Why us</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag">Bag <span class="count" id="bagCount" hidden>0</span></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">&#9776;</button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+      <a href="#catalogue">Shop</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Why us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Sokhulu Perfumes</span>
+          <h1>Smell Fresh For Less</h1>
+          <p class="lead">Premium perfumes that last all day, without the premium price.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#catalogue">Shop the catalogue</a>
+            <a class="btn btn-ghost" href="#how">How ordering works</a>
+          </div>
+          <div class="hero-meta">
+            <span>Handmade in small batches</span>
+            <span>Lasts all day</span>
+            <span>Confirmed on WhatsApp</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-bottle b1"></span>
+          <span class="art-bottle b2"></span>
+          <span class="art-bottle b3"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="catalogue">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="rule"></span>
+          <h2>The catalogue</h2>
+          <p class="lede">Tap any fragrance to read its description, notes and reviews.</p>
+        </div>
+        <span class="count-note" id="catCount"></span>
+      </div>
+
+      <div class="filters reveal">
+        <div class="filter-row" id="catChipsRow">
+          <span class="filter-label">Category</span>
+          <div class="filter-row" id="catChips"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Scent</span>
+          <div class="filter-row" id="scentChips"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">&nbsp;</span>
+          <div class="filter-row" id="savedChip"></div>
+        </div>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <div class="how-panel reveal">
+        <span class="rule"></span>
+        <h2>How ordering works</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="num">01</span>
+            <h3>Choose your scent</h3>
+            <p>Browse the catalogue and tap a fragrance to read what's inside before you commit.</p>
+          </div>
+          <div class="step">
+            <span class="num">02</span>
+            <h3>Send your bag</h3>
+            <p>Add your favourites and press checkout — we open WhatsApp with your list already typed.</p>
+          </div>
+          <div class="step">
+            <span class="num">03</span>
+            <h3>Confirm and collect</h3>
+            <p>We reply on WhatsApp to confirm stock, payment and delivery or pickup.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="rule"></span>
+          <h2>Why Sokhulu</h2>
+        </div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <span class="k"></span>
+          <h3>Made to last</h3>
+          <p>Concentrated blends built to hold through a full working day, not fade by lunch.</p>
+        </div>
+        <div class="why-card reveal">
+          <span class="k"></span>
+          <h3>Small-batch quality</h3>
+          <p>Mixed and bottled in small batches so every order is fresh and consistent.</p>
+        </div>
+        <div class="why-card reveal">
+          <span class="k"></span>
+          <h3>Straight to WhatsApp</h3>
+          <p>No forms, no waiting. Your order lands in our chat and a real person confirms it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#top" aria-label="Sokhulu Perfumes — home">
+          <span class="logo-badge">
+            <img class="logo-img" src="logo.jpg" alt="" width="46" height="46" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+            <span class="logo-initial" hidden aria-hidden="true">S</span>
+          </span>
+          <span class="logo-text"><strong>Sokhulu</strong><span>Perfumes</span></span>
+        </a>
+        <p>Smell fresh for less. Handmade fragrances for Him, Her and everyone.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#catalogue">Shop</a>
+        <a href="#how">How it works</a>
+        <a href="#why">Why us</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+    <div class="fine">
+      <span>&copy; <span id="year"></span> Sokhulu Perfumes</span>
+      <span>Orders are confirmed on WhatsApp.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="backdrop" id="backdrop"></div>
+
+<aside class="bag" id="bag" aria-label="Your bag">
+  <div class="bag-head">
+    <h3>Your bag</h3>
+    <button class="icon-btn" id="bagClose" type="button" aria-label="Close bag">&#10005;</button>
+  </div>
+  <div class="bag-items" id="bagItems"></div>
+  <div class="bag-foot" id="bagFoot" hidden>
+    <div class="subtotal"><span>Subtotal</span><span id="bagTotal">R0</span></div>
+    <p class="hint">Delivery is confirmed on WhatsApp once you send your order.</p>
+    <a class="btn btn-dark" id="checkout" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+  </div>
+</aside>
+
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="dName">
+  <div class="detail" id="detailCard">
+    <button class="icon-btn detail-close" id="detailClose" type="button" aria-label="Close product details">&#10005;</button>
+    <div class="detail-media" id="dMedia"></div>
+    <div class="detail-body">
+      <span class="eyebrow" id="dCat"></span>
+      <h2 id="dName"></h2>
+      <div class="detail-price-row">
+        <span class="price big" id="dPrice"></span>
+        <span class="detail-meta" id="dMeta"></span>
+        <button class="wish-btn" id="dWish" type="button" aria-pressed="false">&#9825; Save</button>
+      </div>
+      <p class="detail-desc" id="dDesc"></p>
+      <div>
+        <span class="detail-sub">Notes</span>
+        <div class="note-pills" id="dNotes"></div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn btn-dark" id="dAdd" type="button">Add to bag</button>
+        <a class="btn btn-outline" id="dWa" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
+
+      <section class="reviews" aria-label="Customer reviews">
+        <h3>Reviews</h3>
+        <div class="rating-summary" id="dRating"></div>
+        <div id="dReviews"></div>
+        <form class="review-form" id="reviewForm">
+          <h4>Write a review</h4>
+          <div class="field">
+            <span>Your rating</span>
+            <div class="star-input" id="starInput" role="group" aria-label="Star rating">
+              <button type="button" data-star="1" class="on" aria-label="1 star">&#9733;</button>
+              <button type="button" data-star="2" class="on" aria-label="2 stars">&#9733;</button>
+              <button type="button" data-star="3" class="on" aria-label="3 stars">&#9733;</button>
+              <button type="button" data-star="4" class="on" aria-label="4 stars">&#9733;</button>
+              <button type="button" data-star="5" class="on" aria-label="5 stars">&#9733;</button>
+            </div>
+          </div>
+          <label class="field">Your name
+            <input id="reviewName" type="text" maxlength="40" placeholder="e.g. Lerato M.">
+          </label>
+          <label class="field">Your review
+            <textarea id="reviewText" maxlength="600" placeholder="How did it wear? How long did it last?" required></textarea>
+          </label>
+          <button class="btn btn-dark" type="submit">Post review</button>
+          <p class="form-note">Reviews are saved in this browser only on this demo.</p>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ------------------------------------------------------------------
+   1. SETTINGS — edit these two blocks to match your real business
+   ------------------------------------------------------------------ */
+var CONFIG = {
+  whatsapp: "27000000000" /* ← replace: country code + number, no + or spaces */
+};
+
+/* Placeholder catalogue. Replace names, prices, notes, descriptions and
+   the seeded reviews with your real ones. */
+var PRODUCTS = [
+  {id:"midnight-oud", name:"Midnight Oud", cat:"For Him", family:"Woody", price:249, size:"50ml", badge:"Bestseller", hue:26,
+   notes:["Oud","Amber","Black Pepper"],
+   desc:"A deep, smoky opening that settles into warm amber. Our most-requested evening scent — two sprays in the morning carry you to the end of the day.",
+   reviews:[
+     {name:"Thabo M.", rating:5, text:"Lasted from 7am through gym. Smells like the expensive stuff.", at:"2026-11-18"},
+     {name:"Sipho K.", rating:4, text:"Strong first hour, then a soft woody dry-down. Worth the price.", at:"2026-10-30"}
+   ]},
+  {id:"coastal-vetiver", name:"Coastal Vetiver", cat:"For Him", family:"Fresh", price:219, size:"50ml", badge:"", hue:168,
+   notes:["Bergamot","Vetiver","Sea Salt"],
+   desc:"Clean and green with a salty edge. Built for hot days, office mornings and anything that needs you to smell freshly showered.",
+   reviews:[
+     {name:"Andile P.", rating:5, text:"Very fresh, not sweet at all. My new everyday scent.", at:"2026-11-09"},
+     {name:"Ryan D.", rating:4, text:"Great for summer. I just wish it came in a bigger bottle.", at:"2026-10-12"}
+   ]},
+  {id:"amber-court", name:"Amber Court", cat:"For Him", family:"Spicy", price:235, size:"50ml", badge:"", hue:18,
+   notes:["Amber","Cardamom","Tobacco"],
+   desc:"Warm and slightly sweet, with a spice bite that keeps it sharp. Reads expensive in a room without shouting.",
+   reviews:[
+     {name:"Musa N.", rating:5, text:"Compliments every single time I wear it.", at:"2026-11-21"}
+   ]},
+  {id:"cedar-smoke", name:"Cedar & Smoke", cat:"For Him", family:"Woody", price:229, size:"50ml", badge:"", hue:34,
+   notes:["Cedarwood","Smoked Vetiver","Cinnamon"],
+   desc:"Dry cedar over a whisper of smoke. Quiet, confident and easy to wear to work.",
+   reviews:[
+     {name:"Katlego S.", rating:4, text:"Subtle but it hangs around all day on clothes.", at:"2026-10-25"}
+   ]},
+  {id:"rose-gold-hour", name:"Rose Gold Hour", cat:"For Her", family:"Floral", price:239, size:"50ml", badge:"Bestseller", hue:338,
+   notes:["Rose","Pink Pepper","Musk"],
+   desc:"Fresh-cut rose softened with musk so it never feels old-fashioned. Feminine, bright and long-wearing.",
+   reviews:[
+     {name:"Lerato M.", rating:5, text:"The rose is real, not soapy. Lasted a full 12-hour shift.", at:"2026-11-14"},
+     {name:"Naledi T.", rating:5, text:"My signature now. Everyone asks what I'm wearing.", at:"2026-10-08"}
+   ]},
+  {id:"vanilla-bloom", name:"Vanilla Bloom", cat:"For Her", family:"Sweet", price:199, size:"50ml", badge:"", hue:42,
+   notes:["Madagascar Vanilla","Tonka","Almond"],
+   desc:"Creamy vanilla with a nutty warmth. Cosy, soft and the easiest one to love if you like sweet scents.",
+   reviews:[
+     {name:"Zanele B.", rating:5, text:"Smells like dessert in the best way. Doesn't get sickly.", at:"2026-11-02"},
+     {name:"Chantel V.", rating:4, text:"Lovely and warm, softer after a few hours.", at:"2026-10-19"}
+   ]},
+  {id:"jasmine-noir", name:"Jasmine Noir", cat:"For Her", family:"Floral", price:229, size:"50ml", badge:"", hue:300,
+   notes:["Jasmine","Orange Blossom","Sandalwood"],
+   desc:"White florals over a creamy sandalwood base. Elegant for evening and strong enough to last through dinner.",
+   reviews:[
+     {name:"Palesa K.", rating:5, text:"Rich and grown. Feels like an occasion perfume.", at:"2026-11-06"}
+   ]},
+  {id:"peony-rain", name:"Peony Rain", cat:"For Her", family:"Fresh", price:199, size:"50ml", badge:"", hue:210,
+   notes:["Peony","Green Apple","Lily"],
+   desc:"Light, dewy and clean — the one for a hot afternoon or a gym bag. Fresh without smelling like shower gel.",
+   reviews:[
+     {name:"Ayanda J.", rating:4, text:"Very light and pretty. I reapply once in the afternoon.", at:"2026-10-28"}
+   ]},
+  {id:"velvet-fig", name:"Velvet Fig", cat:"For Her", family:"Sweet", price:215, size:"50ml", badge:"", hue:280,
+   notes:["Fig","Plum","Vanilla Pod"],
+   desc:"Juicy fig and plum that dries down to soft vanilla. A little unusual, and that's the point.",
+   reviews:[
+     {name:"Bongi M.", rating:5, text:"Different from anything else I own. Gets noticed.", at:"2026-11-11"}
+   ]},
+  {id:"desert-bloom", name:"Desert Bloom", cat:"Unisex", family:"Fresh", price:209, size:"50ml", badge:"", hue:190,
+   notes:["Bergamot","Neroli","White Musk"],
+   desc:"Clean citrus over soft musk, made to be shared. Works just as well on a warm day as it does in the evening.",
+   reviews:[
+     {name:"Tumi R.", rating:5, text:"Light and clean, my partner keeps stealing it.", at:"2026-11-16"},
+     {name:"Liam O.", rating:4, text:"Easy everyday scent. Good value for a 50ml.", at:"2026-10-22"}
+   ]},
+  {id:"saffron-silk", name:"Saffron Silk", cat:"Unisex", family:"Spicy", price:245, size:"50ml", badge:"New", hue:8,
+   notes:["Saffron","Leather","Amber"],
+   desc:"Rich saffron and warm leather. Bold, a little dramatic, and our longest-lasting blend on skin.",
+   reviews:[
+     {name:"Kabelo M.", rating:5, text:"Beast mode. Two sprays and it was still there at night.", at:"2026-11-20"}
+   ]},
+  {id:"honey-tobacco", name:"Honey Tobacco", cat:"Unisex", family:"Sweet", price:239, size:"50ml", badge:"", hue:30,
+   notes:["Wild Honey","Tobacco Leaf","Vanilla"],
+   desc:"Sweet honey balanced by dry tobacco leaf. Warm, smooth and ideal for cooler evenings.",
+   reviews:[
+     {name:"Nokuthula S.", rating:4, text:"Sweet at first, then it gets warm and smoky. Really nice.", at:"2026-11-04"}
+   ]}
+];
+
+/* ------------------------------------------------------------------
+   2. STATE + HELPERS
+   ------------------------------------------------------------------ */
+var CATEGORIES = ["All", "For Him", "For Her", "Unisex"];
+var SCENTS = ["All", "Woody", "Fresh", "Spicy", "Floral", "Sweet"];
+var LS = {bag:"sokhuluBag_v1", wish:"sokhuluWish_v1", reviews:"sokhuluReviews_v1"};
+
+function $(id){ return document.getElementById(id); }
+
+function read(key, fallback){
+  try {
+    var v = JSON.parse(localStorage.getItem(key));
+    return v === null || v === undefined ? fallback : v;
+  } catch (e) { return fallback; }
+}
+function write(key, value){
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+}
+function esc(s){
+  return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+function money(n){ return "R" + Number(n); }
+function findProduct(id){
+  for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
+  return null;
+}
+function initials(name){
+  var parts = String(name).split(" ");
+  return (parts[0].charAt(0) + (parts[1] ? parts[1].charAt(0) : "")).toUpperCase();
+}
+function niceDate(iso){
+  var d = new Date(iso);
+  return isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-ZA", {day:"numeric", month:"short", year:"numeric"});
+}
+function starRow(value){
+  var full = Math.round(value);
+  return "★★★★★".slice(0, full) + "☆☆☆☆☆".slice(0, 5 - full);
+}
+function waLink(message){
+  return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(message);
+}
+
+var bag = read(LS.bag, {});
+var wish = read(LS.wish, []);
+var userReviews = read(LS.reviews, {});
+var filterState = {cat:"All", scent:"All", saved:false};
+var currentProduct = null;
+var draftRating = 5;
+var lastFocus = null;
+
+/* ------------------------------------------------------------------
+   3. CATALOGUE
+   ------------------------------------------------------------------ */
+function allReviews(p){
+  return (userReviews[p.id] || []).concat(p.reviews || []);
+}
+function avgOf(list){
+  if (!list.length) return 0;
+  var total = 0;
+  for (var i = 0; i < list.length; i++) total += list[i].rating;
+  return total / list.length;
+}
+function bottleMarkup(p, big){
+  return '<span class="' + (big ? "bottle bottle-lg" : "bottle") + '" aria-hidden="true">' +
+    '<span class="cap"></span><span class="label">' + esc(initials(p.name)) + '</span></span>';
+}
+function cardMarkup(p){
+  var list = allReviews(p), avg = avgOf(list);
+  var saved = wish.indexOf(p.id) > -1;
+  return '<article class="card" style="--h:' + p.hue + '">' +
+    '<div class="card-media">' +
+      '<button class="media-open" type="button" data-open="' + p.id + '" aria-label="View ' + esc(p.name) + '">' + bottleMarkup(p, false) + '</button>' +
+      (p.badge ? '<span class="badge">' + esc(p.badge) + '</span>' : '') +
+      '<button class="wish' + (saved ? " on" : "") + '" type="button" data-wish="' + p.id + '" aria-pressed="' + (saved ? "true" : "false") + '" aria-label="Save ' + esc(p.name) + ' to wishlist">' + (saved ? "♥" : "♡") + '</button>' +
+    '</div>' +
+    '<div class="card-body">' +
+      '<div class="card-title"><h3><button class="title-btn" type="button" data-open="' + p.id + '">' + esc(p.name) + '</button></h3><span class="cat">' + esc(p.cat) + '</span></div>' +
+      '<p class="notes">' + esc(p.notes.join(" · ")) + '</p>' +
+      (list.length ? '<p class="card-rating"><span class="stars">' + starRow(avg) + '</span> ' + avg.toFixed(1) + ' (' + list.length + ')</p>' : '') +
+      '<div class="card-foot"><span class="price">' + money(p.price) + '</span><button class="add" type="button" data-add="' + p.id + '">Add to bag</button></div>' +
+    '</div>' +
+  '</article>';
+}
+function visibleProducts(){
+  return PRODUCTS.filter(function(p){
+    if (filterState.saved && wish.indexOf(p.id) === -1) return false;
+    if (filterState.cat !== "All" && p.cat !== filterState.cat) return false;
+    if (filterState.scent !== "All" && p.family !== filterState.scent) return false;
+    return true;
+  });
+}
+function renderFilters(){
+  $("catChips").innerHTML = CATEGORIES.map(function(c){
+    return '<button class="chip' + (filterState.cat === c ? " active" : "") + '" type="button" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+  }).join("");
+  $("scentChips").innerHTML = SCENTS.map(function(s){
+    return '<button class="chip' + (filterState.scent === s ? " active" : "") + '" type="button" data-scent="' + esc(s) + '">' + esc(s) + '</button>';
+  }).join("");
+  $("savedChip").innerHTML = '<button class="chip chip-saved' + (filterState.saved ? " active" : "") + '" type="button" data-saved="1" aria-pressed="' + (filterState.saved ? "true" : "false") + '">♥ Saved <span class="n">' + wish.length + '</span></button>';
+}
+function renderCatalogue(){
+  renderFilters();
+  var list = visibleProducts();
+  $("catCount").textContent = "Showing " + list.length + " of " + PRODUCTS.length + " fragrances";
+  if (!list.length) {
+    $("productGrid").innerHTML = '<div class="empty"><p>' +
+      (filterState.saved ? "Nothing saved yet. Tap the heart on a fragrance you like." : "No fragrances match those filters.") +
+      '</p><button class="btn btn-outline" type="button" id="clearFilters">Clear filters</button></div>';
+    return;
+  }
+  $("productGrid").innerHTML = list.map(cardMarkup).join("");
+}
+
+/* ------------------------------------------------------------------
+   4. BAG
+   ------------------------------------------------------------------ */
+function bagCount(){
+  var n = 0;
+  for (var id in bag) if (bag[id] > 0 && findProduct(id)) n += bag[id];
+  return n;
+}
+function bagTotal(){
+  var t = 0;
+  for (var id in bag) {
+    var p = findProduct(id);
+    if (p) t += p.price * bag[id];
+  }
+  return t;
+}
+function orderMessage(){
+  var lines = ["Hi Sokhulu Perfumes, I would like to order:"];
+  for (var id in bag) {
+    var p = findProduct(id);
+    if (!p || bag[id] < 1) continue;
+    lines.push("- " + p.name + " (" + p.size + ") x" + bag[id] + " = " + money(p.price * bag[id]));
+  }
+  lines.push("Total: " + money(bagTotal()));
+  return lines.join("\n");
+}
+function renderBag(){
+  var ids = [];
+  for (var id in bag) if (bag[id] > 0 && findProduct(id)) ids.push(id);
+
+  var count = bagCount();
+  var badge = $("bagCount");
+  badge.textContent = count;
+  badge.hidden = count === 0;
+
+  if (!ids.length) {
+    $("bagItems").innerHTML = '<div class="bag-empty"><p>Your bag is empty.</p><button class="btn btn-outline" type="button" id="bagBrowse">Browse the catalogue</button></div>';
+    $("bagFoot").hidden = true;
+    return;
+  }
+
+  $("bagFoot").hidden = false;
+  $("bagItems").innerHTML = ids.map(function(id){
+    var p = findProduct(id);
+    return '<div class="bag-item" style="--h:' + p.hue + '">' +
+      '<span class="thumb" aria-hidden="true"><i></i></span>' +
+      '<div>' +
+        '<h4>' + esc(p.name) + '</h4>' +
+        '<div class="m">' + esc(p.cat) + ' · ' + esc(p.size) + ' · ' + money(p.price) + '</div>' +
+        '<span class="qty">' +
+          '<button type="button" data-qty="' + id + '" data-delta="-1" aria-label="Decrease quantity">−</button>' +
+          '<span>' + bag[id] + '</span>' +
+          '<button type="button" data-qty="' + id + '" data-delta="1" aria-label="Increase quantity">+</button>' +
+        '</span>' +
+      '</div>' +
+      '<div class="line"><span>' + money(p.price * bag[id]) + '</span><button class="rm" type="button" data-remove="' + id + '">Remove</button></div>' +
+    '</div>';
+  }).join("");
+  $("bagTotal").textContent = money(bagTotal());
+  $("checkout").href = waLink(orderMessage());
+}
+function addToBag(id){
+  var p = findProduct(id);
+  if (!p) return;
+  bag[id] = (bag[id] || 0) + 1;
+  write(LS.bag, bag);
+  renderBag();
+  toast(p.name + " added to your bag");
+}
+
+/* ------------------------------------------------------------------
+   5. PRODUCT DETAIL
+   ------------------------------------------------------------------ */
+function paintStarInput(){
+  var buttons = $("starInput").querySelectorAll("button");
+  for (var i = 0; i < buttons.length; i++) {
+    var value = Number(buttons[i].getAttribute("data-star"));
+    buttons[i].classList.toggle("on", value <= draftRating);
+    buttons[i].setAttribute("aria-pressed", value <= draftRating ? "true" : "false");
+  }
+}
+function renderDetail(p){
+  var media = $("dMedia");
+  media.style.setProperty("--h", p.hue);
+  media.innerHTML = bottleMarkup(p, true) + (p.badge ? '<span class="badge">' + esc(p.badge) + '</span>' : '');
+
+  $("dCat").textContent = p.cat + " · " + p.family;
+  $("dName").textContent = p.name;
+  $("dPrice").textContent = money(p.price);
+  $("dMeta").textContent = p.size + " spray";
+  $("dDesc").textContent = p.desc;
+  $("dNotes").innerHTML = p.notes.map(function(n){
+    return '<span class="note-pill">' + esc(n) + '</span>';
+  }).join("");
+
+  var saved = wish.indexOf(p.id) > -1;
+  $("dWish").textContent = saved ? "♥ Saved" : "♡ Save";
+  $("dWish").classList.toggle("on", saved);
+  $("dWish").setAttribute("aria-pressed", saved ? "true" : "false");
+
+  $("dWa").href = waLink("Hi Sokhulu Perfumes, I would like to order " + p.name + " (" + p.size + ") at " + money(p.price) + ".");
+
+  var list = allReviews(p), avg = avgOf(list);
+  $("dRating").innerHTML = list.length
+    ? '<span class="stars big">' + starRow(avg) + '</span>' +
+      '<span class="rating-num">' + avg.toFixed(1) + '</span>' +
+      '<span>' + list.length + (list.length === 1 ? " review" : " reviews") + '</span>'
+    : '<span>No reviews yet — be the first.</span>';
+
+  $("dReviews").innerHTML = list.map(function(r){
+    return '<article class="review">' +
+      '<div class="review-head"><span>' + esc(r.name) + '</span><span class="stars" aria-label="' + r.rating + ' out of 5 stars">' + starRow(r.rating) + '</span></div>' +
+      '<p>' + esc(r.text) + '</p>' +
+      '<div class="review-date">' + esc(niceDate(r.at)) + '</div>' +
+    '</article>';
+  }).join("");
+
+  $("reviewForm").reset();
+  draftRating = 5;
+  paintStarInput();
+}
+function openDetail(id){
+  var p = findProduct(id);
+  if (!p) return;
+  currentProduct = p;
+  lastFocus = document.activeElement;
+  renderDetail(p);
+  $("detailOverlay").classList.add("open");
+  syncLock();
+  $("detailClose").focus();
+}
+function closeDetail(){
+  $("detailOverlay").classList.remove("open");
+  currentProduct = null;
+  syncLock();
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+}
+
+/* ------------------------------------------------------------------
+   6. WISHLIST, DRAWERS, TOAST
+   ------------------------------------------------------------------ */
+function toggleWish(id){
+  var i = wish.indexOf(id);
+  if (i > -1) { wish.splice(i, 1); toast("Removed from saved"); }
+  else { wish.push(id); toast("Saved"); }
+  write(LS.wish, wish);
+  renderCatalogue();
+  if (currentProduct && currentProduct.id === id) renderDetail(currentProduct);
+}
+var toastTimer = null;
+function toast(message){
+  var t = $("toast");
+  t.textContent = message;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+function syncLock(){
+  var open = $("detailOverlay").classList.contains("open") || $("bag").classList.contains("open");
+  document.body.classList.toggle("locked", open);
+}
+function openBag(){
+  renderBag();
+  $("bag").classList.add("open");
+  $("backdrop").classList.add("open");
+  syncLock();
+  $("bagClose").focus();
+}
+function closeBag(){
+  $("bag").classList.remove("open");
+  $("backdrop").classList.remove("open");
+  syncLock();
+}
+
+/* ------------------------------------------------------------------
+   7. EVENTS
+   ------------------------------------------------------------------ */
+document.addEventListener("click", function(e){
+  var btn = e.target && e.target.closest ? e.target.closest("button, a") : null;
+
+  /* backdrop close for the detail modal */
+  if (e.target === $("detailOverlay")) { closeDetail(); return; }
+  if (!btn) return;
+
+  var openId = btn.getAttribute("data-open");
+  if (openId) { openDetail(openId); return; }
+
+  var addId = btn.getAttribute("data-add");
+  if (addId) { addToBag(addId); return; }
+
+  var wishId = btn.getAttribute("data-wish");
+  if (wishId) { toggleWish(wishId); return; }
+
+  var cat = btn.getAttribute("data-cat");
+  if (cat) { filterState.cat = cat; renderCatalogue(); return; }
+
+  var scent = btn.getAttribute("data-scent");
+  if (scent) { filterState.scent = scent; renderCatalogue(); return; }
+
+  if (btn.getAttribute("data-saved")) {
+    filterState.saved = !filterState.saved;
+    renderCatalogue();
+    return;
+  }
+
+  if (btn.id === "clearFilters") {
+    filterState = {cat:"All", scent:"All", saved:false};
+    renderCatalogue();
+    return;
+  }
+
+  if (btn.id === "bagBtn") { openBag(); return; }
+  if (btn.id === "bagClose" || btn.id === "backdrop") { closeBag(); return; }
+
+  if (btn.id === "bagBrowse") {
+    closeBag();
+    var cat = $("catalogue");
+    if (cat) cat.scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  var qtyId = btn.getAttribute("data-qty");
+  if (qtyId) {
+    var delta = Number(btn.getAttribute("data-delta"));
+    bag[qtyId] = (bag[qtyId] || 0) + delta;
+    if (bag[qtyId] < 1) delete bag[qtyId];
+    write(LS.bag, bag);
+    renderBag();
+    return;
+  }
+
+  var removeId = btn.getAttribute("data-remove");
+  if (removeId) {
+    delete bag[removeId];
+    write(LS.bag, bag);
+    renderBag();
+    toast("Removed from your bag");
+    return;
+  }
+
+  if (btn.id === "detailClose") { closeDetail(); return; }
+
+  if (btn.id === "dAdd" && currentProduct) {
+    var p = currentProduct;
+    addToBag(p.id);
+    closeDetail();
+    openBag();
+    return;
+  }
+
+  if (btn.id === "dWish" && currentProduct) { toggleWish(currentProduct.id); return; }
+
+  var star = btn.getAttribute("data-star");
+  if (star) { draftRating = Number(star); paintStarInput(); return; }
+
+  if (btn.id === "menuBtn") {
+    var open = $("siteHeader").classList.toggle("menu-open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    return;
+  }
+
+  if (btn.closest && btn.closest(".mobile-nav")) {
+    $("siteHeader").classList.remove("menu-open");
+    $("menuBtn").setAttribute("aria-expanded", "false");
+  }
+});
+
+$("reviewForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if (!currentProduct) return;
+
+  var name = ($("reviewName").value || "").trim() || "Guest";
+  var text = ($("reviewText").value || "").trim();
+  if (text.length < 4) {
+    toast("Please write a short review first");
+    $("reviewText").focus();
+    return;
+  }
+
+  var entry = {
+    name: name.slice(0, 40),
+    rating: draftRating,
+    text: text.slice(0, 600),
+    at: new Date().toISOString().slice(0, 10)
+  };
+  if (!userReviews[currentProduct.id]) userReviews[currentProduct.id] = [];
+  userReviews[currentProduct.id].unshift(entry);
+  write(LS.reviews, userReviews);
+
+  renderDetail(currentProduct);
+  renderCatalogue();
+  toast("Thanks! Your review is posted");
+});
+
+document.addEventListener("keydown", function(e){
+  if (e.key !== "Escape") return;
+  if ($("detailOverlay").classList.contains("open")) { closeDetail(); return; }
+  if ($("bag").classList.contains("open")) { closeBag(); return; }
+  if ($("siteHeader").classList.contains("menu-open")) {
+    $("siteHeader").classList.remove("menu-open");
+    $("menuBtn").setAttribute("aria-expanded", "false");
+  }
+});
+
+/* ------------------------------------------------------------------
+   8. INIT
+   ------------------------------------------------------------------ */
+$("year").textContent = new Date().getFullYear();
+renderCatalogue();
+renderBag();
+
+/* reveal on scroll */
+var reveals = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  var ro = new IntersectionObserver(function(entries, obs){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add("in"); obs.unobserve(en.target); }
+    });
+  }, {threshold:0.12});
+  Array.prototype.forEach.call(reveals, function(node){ ro.observe(node); });
+} else {
+  Array.prototype.forEach.call(reveals, function(node){ node.classList.add("in"); });
+}
+
+/* nav highlight */
+var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+var sections = navLinks.map(function(a){
+  return document.querySelector(a.getAttribute("href"));
+}).filter(Boolean);
+if ("IntersectionObserver" in window && sections.length) {
+  var so = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      navLinks.forEach(function(a){
+        a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+      });
+    });
+  }, {rootMargin:"-45% 0px -50% 0px"});
+  sections.forEach(function(s){ so.observe(s); });
+}
+})();
+</script>
+</body>
+</html>
